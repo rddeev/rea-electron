@@ -22,6 +22,8 @@ world the user already has:
 - `dump_stores.js` - module registry snapshot.
 - `trace_dispatcher.js` - Flux action stream while you reproduce the action.
 - `trace_ipc.js` - IPC crossings while you reproduce the action.
+- `storage_dump.js` - localStorage / sessionStorage / IndexedDB inventory,
+  read-only.
 
 Rules:
 
@@ -50,6 +52,12 @@ node scripts/cdp_eval.js --port 9229 --file <bundle-path> --expr "typeof webpack
 - `--list` prints `/json/list` targets: title, URL, `webSocketDebuggerUrl`.
 - `--file` runs a script file's contents in the selected target's main
   context; `--expr` runs one expression.
+
+`scripts/windows_dump.js` is written for this route: run it with
+`cdp_eval.js --port <p> --file scripts/windows_dump.js` to list every
+`BrowserWindow` (title, URL, bounds, type, partition, OS pid). It reads the
+public `BrowserWindow` API only; `webPreferences` is not exposed at runtime
+and stays a static finding from `bundle_scan.js`.
 - The port must be loopback-only. Never expose an inspect port on a non-
   loopback interface; it is unauthenticated code execution by design.
 

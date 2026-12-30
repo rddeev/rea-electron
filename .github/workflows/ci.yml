@@ -12,6 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: syntax
+        run: |
+          rc=0
+          for f in scripts/*.js; do node --check "$f" || rc=1; done
+          exit $rc
       - name: self-test
         run: node scripts/validate_payload.js --self-test
       - name: usage exit codes
@@ -19,7 +24,10 @@ jobs:
           set +e
           rc=0
           node scripts/asar_inspect.js; test $? -eq 2 || rc=1
+          node scripts/asar_search.js; test $? -eq 2 || rc=1
+          node scripts/asar_diff.js; test $? -eq 2 || rc=1
           node scripts/bundle_scan.js; test $? -eq 2 || rc=1
+          node scripts/sourcemap_resolve.js; test $? -eq 2 || rc=1
           node scripts/cdp_eval.js; test $? -eq 2 || rc=1
           node scripts/validate_payload.js; test $? -eq 2 || rc=1
           exit $rc

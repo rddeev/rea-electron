@@ -1,14 +1,14 @@
 {
-  "name": "electron-dissector",
+  "name": "rea-electron",
   "version": "0.1.0",
-  "description": "Agent skill for dissecting packaged Electron applications: ASAR inspection, bundle scanning, IPC cataloging, runtime tracing.",
+  "description": "REA for Electron: agent skill + zero-dependency SDK for reverse-engineering packaged Electron applications.",
   "license": "MIT",
   "private": false,
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "check": "node scripts/asar_inspect.js 2>/dev/null || node scripts/asar_inspect.js; node scripts/validate_payload.js --self-test",
+    "check": "node scripts/validate_payload.js --self-test",
     "selftest": "node scripts/validate_payload.js --self-test"
   },
   "keywords": [
@@ -17,6 +17,8 @@
     "asar",
     "reverse-engineering",
     "devtools",
-    "cdp"
+    "cdp",
+    "source-maps",
+    "flux"
   ]
 }

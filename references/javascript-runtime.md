@@ -94,3 +94,15 @@ Packaged apps sometimes ship `.map` files next to bundles, or inline
 `sourceMappingURL` comments. A present map upgrades line numbers to original
 sources (observed). An absent map means every location stays bundle-relative;
 say so instead of guessing original files.
+
+Resolve a bundle position with `scripts/sourcemap_resolve.js`:
+
+```bash
+node scripts/sourcemap_resolve.js bundle.js 1234 --col 10 --content
+```
+
+It follows `sourceMappingURL` (external file or inline `data:` URI), decodes
+the VLQ mappings and prints the original source, line and column of the last
+mapping at or before the given position. `--map <file>` bypasses the URL
+lookup. Exit 1 when no map exists or the line is outside the map - that is
+an absent-map observation, not a crash.

@@ -49,6 +49,10 @@ any read errors. A failed read is a gap in coverage, not an absence.
    side downgrades the category to unknown.
 5. A changed export key with unchanged method set is not a behavioral
    change; report it as rename-only if the method sets match.
+6. `scripts/asar_diff.js <a.asar> <b.asar>` produces the entry-level part
+   in one cheap pass (added / removed / changed, with per-entry SHA-256).
+   It needs no extraction and can run first; it compares archive entries
+   only - module dumps, export keys and action types still need steps 2-5.
 
 ## Scratch directory layout
 

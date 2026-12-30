@@ -35,6 +35,25 @@ Derived rules:
 - `link` marks a symlink target path; there are no bytes to extract.
 - `executable: true` marks a mode bit, meaningful on POSIX only.
 
+## Searching without extracting
+
+`scripts/asar_search.js <archive> <pattern>` walks every text entry in the
+header and reports `entry:line` plus a line preview without writing any
+file to disk:
+
+```bash
+node scripts/asar_search.js _app.asar "ipcRenderer" --ext .js --max 50
+node scripts/asar_search.js _app.asar "GUILD_[A-Z_]+" --regex --json
+```
+
+- Entries with a NUL byte in the first 4 KB are classified binary and
+  skipped; the count appears in the summary line. A binary entry holding
+  the pattern stays unknown unless it is extracted and inspected directly.
+- `unpacked` and `link` entries have no bytes inside the archive; search
+  their companion paths on disk instead.
+- A hit is observed text, not reachable code: a string in an entry does
+  not prove the app executes it.
+
 ## Unpacked companions
 
 Electron extracts native `.node` modules and some files to

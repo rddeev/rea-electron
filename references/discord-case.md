@@ -84,7 +84,8 @@ injection; exit 0 is the gate, not a claim the server will accept it.
 
 ## What to re-run on a new build
 
-- Steps 1-2 for fresh SHA-256 and entry inventory.
+- Steps 1-2 for fresh SHA-256 and entry inventory; `asar_diff.js` against
+  the previous build gives the entry-level change set in one pass.
 - Step 4 for fresh export keys; expect drift, keep method sets.
 - Step 5 for fresh payload shapes; expect the validator to catch renamed
   fields before they reach the target.
